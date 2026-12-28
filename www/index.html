@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f6ff">
+<title>СонКонтроль — режим сна</title>
+<style>
+:root{--bg:#f5f6ff;--card:#fff;--ink:#252744;--muted:#8589a6;--blue:#7d9cff;--purple:#9b8af5;--line:#eceeff;--soft:#eef1ff;--green:#3aa987;--orange:#e5a14c;--shadow:0 12px 35px rgba(67,74,130,.08)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f7f8ff,#f1f3ff);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1120px;margin:auto;padding:28px 24px 110px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#83a6ff,#a48cf4);display:grid;place-items:center;color:white;font-size:23px;box-shadow:0 7px 18px #9caaf455}.brand h1{font-size:21px;margin:0;letter-spacing:-.5px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.date{color:var(--muted);font-size:13px}
+h2{font-size:26px;letter-spacing:-.7px;margin:0 0 7px}.sub{color:var(--muted);margin:0 0 22px;font-size:14px}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}.card{background:var(--card);border:1px solid #eef0ff;border-radius:23px;padding:22px;box-shadow:var(--shadow)}.hero{background:linear-gradient(120deg,#7f9fff,#a28bf1);color:white;position:relative;overflow:hidden;min-height:235px}.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff35;border-radius:50%;right:-45px;top:-85px;box-shadow:0 0 0 25px #ffffff0b,0 0 0 55px #ffffff0b}.hero .eyebrow{font-size:13px;color:#ffffffd9}.hero h2{font-size:42px;margin:17px 0 4px}.hero .hint{font-size:13px;color:#ffffffd9}.hero-row{display:flex;align-items:end;justify-content:space-between;position:relative;z-index:1}.pill{display:inline-flex;align-items:center;gap:7px;background:#ffffff25;border:1px solid #ffffff35;border-radius:30px;padding:8px 12px;font-size:12px;margin-top:18px}
+.card-title{font-size:15px;font-weight:700;margin:0 0 17px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini{background:#f8f8ff;border-radius:17px;padding:15px}.mini .label{font-size:12px;color:var(--muted)}.mini strong{display:block;font-size:21px;margin-top:8px}.mini small{font-size:11px;color:var(--muted)}
+.action{background:var(--ink);color:#fff;border-radius:14px;padding:13px 18px;font-weight:650;font-size:13px;transition:.2s}.action:hover{transform:translateY(-2px);box-shadow:0 8px 18px #25274425}.action.secondary{background:#eef0ff;color:#555c9a}.action.full{width:100%;margin-top:14px}
+.section{display:none;animation:fade .25s ease}.section.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.muted{color:var(--muted);font-size:13px;line-height:1.55}.time-line{display:flex;gap:12px;margin-top:14px}.time-item{flex:1;background:#f8f8ff;border-radius:15px;padding:13px}.time-item span{display:block;color:var(--muted);font-size:11px}.time-item b{display:block;margin-top:5px;font-size:17px}
+.nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:6px;padding:8px;background:#ffffffed;border:1px solid #eceeff;border-radius:20px;box-shadow:0 12px 40px #30345b20;backdrop-filter:blur(14px)}.nav button{background:transparent;color:#9296b0;border-radius:14px;padding:10px 17px;font-size:12px;font-weight:650;display:flex;align-items:center;gap:8px}.nav button.active{background:#eef0ff;color:#656ec0}.nav .ico{font-size:17px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-size:12px;color:#777c9a;margin-bottom:7px}.field input,.field select{width:100%;border:1px solid #e8eaff;border-radius:12px;padding:12px;background:#fafaff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#9c9df5}.wide{grid-column:1/-1}.rating{display:flex;gap:8px}.rating button{flex:1;padding:10px 0;border-radius:11px;background:#f1f2ff;color:#777ca1;font-weight:700}.rating button.selected{background:#898df0;color:white}
+.chart{height:220px;width:100%;display:block}.chart-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:4px}.legend{display:flex;gap:16px;font-size:11px;color:var(--muted);margin-top:10px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8c9df8;margin-right:5px}.history{display:flex;flex-direction:column;gap:9px}.history-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#f9f9ff;border-radius:13px;font-size:13px}.history-row span{color:var(--muted)}.empty{text-align:center;padding:30px 12px;color:var(--muted);font-size:13px}
+.tip{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}.tip:last-child{border:0}.tip-icon{width:39px;height:39px;border-radius:13px;background:#eff1ff;display:grid;place-items:center;font-size:18px;flex-shrink:0}.tip b{font-size:14px}.tip p{font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+.notice{padding:13px 15px;border-radius:14px;background:#f0f3ff;color:#666da8;font-size:12px;line-height:1.5;margin-top:15px}.reminder-box{display:flex;align-items:center;justify-content:space-between;padding:15px;background:#f8f8ff;border-radius:15px;margin-top:12px}.switch{width:44px;height:25px;border-radius:30px;background:#d9dced;position:relative;transition:.2s}.switch:after{content:"";position:absolute;width:19px;height:19px;border-radius:50%;background:white;left:3px;top:3px;transition:.2s}.switch.on{background:#8f91ed}.switch.on:after{left:22px}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#292c4b;color:white;padding:11px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:10}.toast.show{opacity:1}
+@media(max-width:720px){.app{padding:20px 15px 105px}.top{margin-bottom:22px}.date{display:none}.grid,.two{grid-template-columns:1fr}.hero{min-height:205px}.hero h2{font-size:36px}.nav{width:calc(100% - 22px);justify-content:space-around;bottom:10px}.nav button{padding:10px 9px;flex-direction:column;gap:3px;font-size:10px;flex:1}.nav .ico{font-size:18px}.card{padding:18px}.form-grid{gap:12px}}
+@media(max-width:370px){.nav button{padding:8px 5px}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">☾</div><div><h1>СонКонтроль</h1><p>Твой режим — твой ресурс</p></div></div><div class="date" id="today"></div></header>
+
+<section class="section active" id="home">
+<h2>Доброе утро!</h2><p class="sub">Посмотрим, как прошла прошлая ночь.</p>
+<div class="grid">
+<div class="card hero"><div class="eyebrow">Продолжительность сна</div><div class="hero-row"><div><h2 id="lastDuration">—</h2><div class="hint" id="lastStatus">Добавь первую запись о сне</div></div><div style="font-size:54px;opacity:.9">☾</div></div><div class="pill" id="lastRating">✦ Пока нет оценки</div></div>
+<div class="card"><div class="card-title">Последняя ночь</div><div class="stats"><div class="mini"><div class="label">Лёг(ла)</div><strong id="lastBed">—</strong><small>время</small></div><div class="mini"><div class="label">Проснулся(ась)</div><strong id="lastWake">—</strong><small>время</small></div></div><button class="action full" onclick="showSection('add')">＋ Добавить сон</button></div>
+</div>
+<div class="two"><div class="card"><div class="card-title">Твоя цель сна</div><div style="font-size:29px;font-weight:750">8–10 <span style="font-size:14px;color:var(--muted);font-weight:500">часов</span></div><p class="muted">Ориентир для подростков 13–17 лет. Потребности могут немного различаться.</p></div><div class="card"><div class="card-title">За последние 7 дней</div><div style="font-size:29px;font-weight:750" id="weekAverage">—</div><p class="muted" id="weekCaption">Средняя продолжительность сна</p></div></div>
+</section>
+
+<section class="section" id="add">
+<h2>Добавить запись</h2><p class="sub">Укажи время сна и оцени своё утреннее состояние.</p>
+<div class="card"><form id="sleepForm"><div class="form-grid">
+<div class="field"><label for="sleepDate">Дата пробуждения</label><input id="sleepDate" type="date" required></div>
+<div class="field"><label for="bedtime">Во сколько лёг(ла)</label><input id="bedtime" type="time" value="23:00" required></div>
+<div class="field"><label for="waketime">Во сколько проснулся(ась)</label><input id="waketime" type="time" value="07:00" required></div>
+<div class="field"><label>Качество сна</label><div class="rating" id="quality"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3" class="selected">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div></div>
+<div class="field wide"><label>Насколько бодро чувствуешь себя утром?</label><div class="rating" id="energy"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3" class="selected">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div></div>
+</div><div class="notice">Оценки от 1 (совсем плохо / не бодро) до 5 (отлично / очень бодро). Запись можно добавить за прошедшую ночь.</div><button class="action full" type="submit">Сохранить запись</button></form></div>
+</section>
+
+<section class="section" id="stats">
+<h2>Статистика</h2><p class="sub">Наблюдай за своим режимом и его изменениями.</p>
+<div class="two" style="margin-top:0"><div class="card"><div class="card-title">Среднее за 7 дней</div><div style="font-size:30px;font-weight:750" id="statAvg">—</div><p class="muted">По сохранённым записям</p></div><div class="card"><div class="card-title">Записей за неделю</div><div style="font-size:30px;font-weight:750" id="statCount">0</div><p class="muted">Ночи с заполненными данными</p></div></div>
+<div class="card" style="margin-top:18px"><div class="card-title">Продолжительность сна · 7 дней</div><canvas class="chart" id="sleepChart"></canvas><div class="chart-labels"><span>8 ч — нижняя граница ориентира</span><span>10 ч</span></div><div class="legend"><span><i class="dot"></i>Часы сна</span></div></div>
+<div class="card" style="margin-top:18px"><div class="card-title">История записей</div><div class="history" id="history"><div class="empty">Пока нет записей. Добавь первую ночь.</div></div></div>
+</section>
+
+<section class="section" id="reminders">
+<h2>Напоминания</h2><p class="sub">Спланируй вечер, чтобы утром было легче проснуться.</p>
+<div class="card"><div class="card-title">Планирование сна</div><div class="field"><label for="wakeTarget">Во сколько тебе нужно проснуться?</label><input id="wakeTarget" type="time" value="07:00"></div><div class="mini" style="margin-top:15px"><div class="label">Подходящее время отхода ко сну</div><strong id="suggestedBed">22:00</strong><small>Расчёт для 9 часов сна — середины рекомендованного диапазона</small></div>
+<div class="field" style="margin-top:15px"><label for="remindAt">Напомнить подготовиться ко сну</label><input id="remindAt" type="time" value="21:30"></div>
+<div class="reminder-box"><div><b style="font-size:13px">Включить напоминание</b><div class="muted" style="font-size:11px">Работает, пока приложение открыто</div></div><button class="switch" id="reminderSwitch" type="button" aria-label="Включить напоминание"></button></div>
+<button class="action full" id="saveReminder">Сохранить настройки</button>
+<div class="notice">Браузер может запросить разрешение на уведомления. Чтобы напоминание сработало, оставь эту страницу открытой. Для уведомлений при закрытом приложении понадобится отдельная версия с системными или push-уведомлениями.</div></div>
+</section>
+
+<section class="section" id="tips">
+<h2>Советы</h2><p class="sub">Небольшие привычки, которые помогают наладить режим.</p>
+<div class="card">
+<div class="tip"><div class="tip-icon">🕒</div><div><b>Соблюдай регулярность</b><p>Старайся ложиться и вставать примерно в одно и то же время, в том числе в выходные.</p></div></div>
+<div class="tip"><div class="tip-icon">📱</div><div><b>Устрой цифровую паузу</b><p>Перед сном отложи телефон и выбери спокойное занятие: чтение, музыку или расслабление.</p></div></div>
+<div class="tip"><div class="tip-icon">☕</div><div><b>Учитывай кофеин</b><p>Кофе, крепкий чай и энергетические напитки во второй половине дня могут мешать засыпанию.</p></div></div>
+<div class="tip"><div class="tip-icon">🌿</div><div><b>Подготовь комнату</b><p>Проветри помещение, приглуши свет и постарайся сделать спальню тихой и комфортной.</p></div></div>
+<div class="tip"><div class="tip-icon">📚</div><div><b>Не оставляй всё на ночь</b><p>По возможности распределяй учёбу заранее, чтобы не приходилось регулярно сокращать время сна.</p></div></div>
+<div class="tip"><div class="tip-icon">📝</div><div><b>Отслеживай самочувствие</b><p>Сравнивай длительность сна с утренней бодростью. Это наблюдение, а не медицинская оценка.</p></div></div>
+</div>
+<div class="notice">Важно: приложение помогает вести наблюдения, но не диагностирует нарушения сна. Если проблемы со сном или сильная дневная сонливость сохраняются, обсуди это со взрослым, которому доверяешь, или медицинским специалистом.</div>
+</section>
+</div>
+
+<nav class="nav">
+<button class="active" data-section="home"><span class="ico">⌂</span>Главная</button>
+<button data-section="stats"><span class="ico">▥</span>Статистика</button>
+<button data-section="reminders"><span class="ico">◷</span>Напоминания</button>
+<button data-section="tips"><span class="ico">✧</span>Советы</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+function safeRead(key, fallback){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch(e){return fallback}}
+function safeWrite(key, value){try{localStorage.setItem(key,typeof value==='string'?value:JSON.stringify(value));return true}catch(e){return false}}
+let records=safeRead('sonkontrol_records',[]);
+if(!Array.isArray(records)) records=[];
+let quality=3,energy=3,reminderOn=false,reminderTimer=null,lastReminderKey='';
+$('today').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+$('sleepDate').value=todayISO();
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function duration(b,w){let [bh,bm]=b.split(':').map(Number),[wh,wm]=w.split(':').map(Number);let mins=wh*60+wm-(bh*60+bm);if(mins<=0)mins+=1440;return mins}
+function fmt(mins){return `${Math.floor(mins/60)} ч ${mins%60?mins%60+' мин':''}`.trim()}
+function avg(arr){return arr.length?arr.reduce((s,x)=>s+x.minutes,0)/arr.length:0}
+function weekRecords(){let end=new Date(todayISO()+'T00:00:00');let start=new Date(end);start.setDate(start.getDate()-6);return records.filter(r=>{let d=new Date(r.date+'T00:00:00');return d>=start&&d<=end})}
+function render(){
+ records.sort((a,b)=>b.date.localeCompare(a.date));safeWrite('sonkontrol_records',records);
+ let last=records[0];$('lastDuration').textContent=last?fmt(last.minutes):'—';$('lastBed').textContent=last?last.bed:'—';$('lastWake').textContent=last?last.wake:'—';
+ $('lastStatus').textContent=last?(last.minutes>=480&&last.minutes<=600?'В пределах ориентира 8–10 часов':last.minutes<480?'Меньше ориентира 8–10 часов':'Больше ориентира 8–10 часов'):'Добавь первую запись о сне';
+ $('lastRating').textContent=last?`✦ Качество ${last.quality}/5 · Бодрость ${last.energy}/5`:'✦ Пока нет оценки';
+ const wr=weekRecords(),a=avg(wr);$('weekAverage').textContent=wr.length?fmt(Math.round(a)):'—';$('weekCaption').textContent=wr.length?`По ${wr.length} ${plural(wr.length,['записи','записям','записям'])} за последние 7 дней`:'Средняя продолжительность сна';
+ $('statAvg').textContent=wr.length?fmt(Math.round(a)):'—';$('statCount').textContent=wr.length;
+ $('history').innerHTML=records.length?records.slice(0,12).map(r=>`<div class="history-row"><div><b>${new Date(r.date+'T00:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}</b><br><span>${r.bed} → ${r.wake}</span></div><b>${fmt(r.minutes)}</b></div>`).join(''):'<div class="empty">Пока нет записей. Добавь первую ночь.</div>';
+ drawChart();
+}
+function plural(n,forms){let x=n%100;if(x>=11&&x<=14)return forms[2];x=n%10;return x===1?forms[0]:x>=2&&x<=4?forms[1]:forms[2]}
+function drawChart(){
+ const c=$('sleepChart'),ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ const days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let iso=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);days.push({date:iso,label:d.toLocaleDateString('ru-RU',{weekday:'short'}),r:records.find(x=>x.date===iso)})}
+ const left=30,right=12,top=12,bottom=28,plotH=h-top-bottom,plotW=w-left-right,max=12;
+ [0,4,8,10,12].forEach(v=>{let y=top+plotH-(v/max)*plotH;ctx.strokeStyle=v===8?'#aab2ef':'#eef0fa';ctx.setLineDash(v===8?[4,4]:[]);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#9296b0';ctx.font='10px sans-serif';ctx.fillText(v+'ч',2,y+3)});
+ let slot=plotW/7,bw=Math.min(24,slot*.52);
+ days.forEach((day,i)=>{let x=left+i*slot+slot/2;let val=day.r?day.r.minutes/60:0;if(day.r){let bh=val/max*plotH;ctx.fillStyle=val>=8&&val<=10?'#8f96ee':'#b9c3fb';ctx.beginPath();ctx.roundRect(x-bw/2,top+plotH-bh,bw,bh,7);ctx.fill();ctx.fillStyle='#62688e';ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillText(val.toFixed(1),x,top+plotH-bh-6)}ctx.fillStyle='#9296b0';ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillText(day.label,x,h-7)});
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showSection(b.dataset.section)));
+function showSection(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.section===id));if(id==='stats')drawChart();window.scrollTo({top:0,behavior:'smooth'})}
+function setupRating(id,key){$(id).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(key==='quality')quality=Number(b.dataset.v);if(key==='energy')energy=Number(b.dataset.v);$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b))}))}
+setupRating('quality','quality');setupRating('energy','energy');
+$('sleepForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const date=$('sleepDate').value,bed=$('bedtime').value,wake=$('waketime').value;
+ if(!date||!bed||!wake){toast('Заполни дату и время сна');return}
+ const minutes=duration(bed,wake);
+ if(minutes<=0){toast('Проверь время сна');return}
+ records=records.filter(r=>r.date!==date);
+ records.push({date,bed,wake,minutes,quality,energy});
+ render();
+ toast('Запись о сне сохранена');
+ showSection('home');
+});
+function updateSuggestion(){let [h,m]=$('wakeTarget').value.split(':').map(Number);let mins=(h*60+m-540+1440)%1440;$('suggestedBed').textContent=String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0')}
+$('wakeTarget').addEventListener('input',updateSuggestion);updateSuggestion();
+$('reminderSwitch').addEventListener('click',()=>{reminderOn=!reminderOn;$('reminderSwitch').classList.toggle('on',reminderOn)});
+$('saveReminder').addEventListener('click',async()=>{safeWrite('sonkontrol_wake',$('wakeTarget').value);safeWrite('sonkontrol_remind',$('remindAt').value);safeWrite('sonkontrol_enabled',String(reminderOn));if(reminderOn&&'Notification'in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}startReminderCheck();toast('Настройки напоминаний сохранены')});
+$('wakeTarget').value=safeRead('sonkontrol_wake','07:00');$('remindAt').value=safeRead('sonkontrol_remind','21:30');reminderOn=safeRead('sonkontrol_enabled',false)===true;$('reminderSwitch').classList.toggle('on',reminderOn);updateSuggestion();
+function startReminderCheck(){if(reminderTimer)clearInterval(reminderTimer);reminderTimer=setInterval(()=>{if(!reminderOn)return;let now=new Date(),hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0'),key=todayISO()+hh+mm;if(hh+':'+mm===$('remindAt').value&&lastReminderKey!==key){lastReminderKey=key;if('Notification'in window&&Notification.permission==='granted')new Notification('СонКонтроль',{body:'Пора готовиться ко сну. Спокойного вечера!'});else toast('Пора готовиться ко сну 🌙')}},15000)}
+startReminderCheck();window.addEventListener('resize',()=>{if($('stats').classList.contains('active'))drawChart()});render();
+</script>
+</body></html>
